@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des articles{% endblock %}
+
+{% block body %}
+<h1>Liste des articles</h1>
+<a href="{{ path('article_new') }}" class="btn btn-success mb-3">Créer un nouvel article</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Catégorie</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for article in articles %}
+        <tr>
+            <td>{{ article.id }}</td>
+            <td>{{ article.nom }}</td>
+            <td>{{ article.prix }}</td>
+            <td>
+                {{ article.category ? article.category.titre : 'Non catégorisé' }}
+            </td>
+            <td>
+                <a href="{{ path('article_show', {'id': article.id}) }}" class="btn btn-info btn-sm">Voir</a>
+                <a href="{{ path('article_edit', {'id': article.id}) }}" class="btn btn-warning btn-sm">Modifier</a>
+                <form method="post" action="{{ path('article_delete', {'id': article.id}) }}" style="display:inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ article.id) }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

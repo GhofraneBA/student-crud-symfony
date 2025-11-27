@@ -1,0 +1,23 @@
+<form method="post">
+    {{ form_start(form) }}
+        {{ form_row(form.category) }}
+        <button type="submit">Rechercher</button>
+    {{ form_end(form) }}
+</form>
+
+{% if articles is not empty %}
+    <table>
+        <tr>
+            <th>Nom</th><th>Prix</th><th>Catégorie</th>
+        </tr>
+        {% for article in articles %}
+            <tr>
+                <td>{{ article.nom }}</td>
+                <td>{{ article.prix }}</td>
+                <td>{{ article.category.titre }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>Aucun article</p>
+{% endif %}

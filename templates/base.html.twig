@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+{% include 'inc/navbar.html.twig' %}
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}TP4 Symfony{% endblock %}</title>
+
+    {# Bootstrap CSS #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<div class="container mt-4">
+    {% block body %}{% endblock %}
+</div>
+
+{# Bootstrap JS (optionnel) #}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

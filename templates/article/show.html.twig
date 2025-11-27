@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Afficher l'article{% endblock %}
+
+{% block body %}
+<h1>Détails de l'article</h1>
+
+<p>ID : {{ article.id }}</p>
+<p>Nom : {{ article.nom }}</p>
+<p>Prix : {{ article.prix }}</p>
+<p>Catégorie : {{ article.category ? article.category.titre : 'Non catégorisé' }}</p>
+
+<a href="{{ path('article_edit', {'id': article.id}) }}">Modifier</a>
+<a href="{{ path('article_index') }}">Retour à la liste</a>
+{% endblock %}
